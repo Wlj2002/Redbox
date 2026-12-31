@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<style>
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+html,body{margin:0;overflow:hidden;width:100%;height:100%;font:13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#17202d}
+body{display:none;background:#11162570;--blue:#0878ed;--shadow:0 10px 36px #10182827,0 2px 8px #1018281c,0 0 0 .5px #262c382d}
+[hidden]{display:none!important}
+#stage{position:absolute;box-shadow:0 5px 55px #0004;cursor:crosshair;touch-action:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#writing{position:absolute;background:#ffffffec;border:1.5px solid var(--blue);border-radius:5px;padding:0 3px;outline:none;box-shadow:var(--shadow);-webkit-user-select:text;user-select:text;min-width:50px;z-index:2}
+#tools,#style,#measure,#tip,#toast,#hint{position:absolute;z-index:3;display:flex;align-items:center;box-shadow:var(--shadow);border:1px solid #ffffffc9;background:#fbfcfef7;-webkit-backdrop-filter:blur(20px) saturate(155%);border-radius:13px;white-space:nowrap}
+.bare #tools,.bare #tip,.bare #hint,.bare #measure,.bare #style{visibility:hidden!important}
+#tools{padding:6px;gap:2px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100vw - 16px)}
+button{border:0;display:flex;align-items:center;justify-content:center;color:inherit;cursor:pointer;outline:none;background:none;border-radius:7px;height:32px;width:33px;padding:0;font:inherit}
+button:hover{background:#1122380e}
+button:active{transform:scale(.94)}
+button.on{background:#ddebff;color:var(--blue)}
+button:disabled{opacity:.27;pointer-events:none}
+button svg{display:block;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+button[data-id="choose"]{background:var(--blue);color:white;width:40px;margin-left:2px}
+button[data-id="choose"]:hover{background:#005fd6}
+button[data-id="choose"] svg{stroke-width:2.5}
+button[data-id="ocr"]{width:38px;font-size:11px;font-weight:750;letter-spacing:-.4px}
+button[data-id="style"]{width:38px;gap:3px}
+button[data-id="style"] i{font-style:normal;font-weight:600;font-size:11px;color:#616a7a}
+#sample{width:17px;height:17px;box-shadow:inset 0 0 0 .5px #0002;border-radius:50%}
+.sep{width:1px;height:20px;background:#17264422;margin:0 4px}
+#style{padding:11px 14px;gap:14px;z-index:4;border-radius:12px}
+#style .col{display:grid;gap:8px;align-items:center}
+#style .sliders{grid-template-columns:auto 82px 32px}
+#style .colors{grid-template-columns:repeat(4,20px);gap:6px 8px}
+#style .sep{margin:0;height:42px}
+.swatch{width:20px;height:20px;border-radius:50%;border:1px solid #0001}
+.swatch.picked{box-shadow:0 0 0 1.5px white,0 0 0 3px #0e192c86}
+label{display:flex;align-items:center;cursor:pointer;gap:5px}
+input{margin:0;accent-color:var(--blue)}
+input[type=range]{cursor:pointer;width:100%;height:17px}
+input[type=checkbox]{width:14px;height:14px}
+output{font-size:12px;color:#697384;font-variant-numeric:tabular-nums;text-align:right}
+#measure,#hint{border-radius:8px;font-weight:500;font-size:12px;padding:6px 10px;gap:10px;background:#087af4f7;border:0;color:white;font-variant-numeric:tabular-nums;z-index:2}
+#measure input[type=range]{width:70px;accent-color:white}
+#measure .sep{background:#ffffff52;height:13px;margin:0}
+#measure b{font-size:13px;font-weight:600}
+#hint,#toast,#tip{padding:7px 12px;background:#1b2435eb;border:0;color:white;pointer-events:none;box-shadow:0 2px 7px #1118272c;font-size:12px;border-radius:8px}
+#toast,#tip{z-index:6}
+#toast{top:18px;left:50%;transform:translateX(-50%);padding:9px 15px;font-size:13px}
+#tip{padding:6px 10px}
+#hint{left:50%;transform:translateX(-50%);font-weight:400}
+#hint span{color:#c7d1e0}
+@media(max-width:790px){#tools{gap:1px}button{width:29px}#tools .sep{margin:0 2px}}
+@media(max-width:490px){#style{gap:7px;padding:8px}#style .sliders{grid-template-columns:auto 44px 30px}#hint{font-size:11px}}
+</style></head>
+<body>
+<div id="stage"><canvas id="image"></canvas><canvas id="guides"></canvas></div>
+<input id="writing" type="text" hidden maxlength="280" placeholder="输入文字" spellcheck="false" autocomplete="off" autocorrect="off">
+<div id="measure" hidden><b></b><span class="sep"></span><label><input type="checkbox" id="spot">聚焦</label><input id="darkness" aria-label="框外暗度" type="range" min="0" max="80" value="0"><label><input id="shadow" type="checkbox">阴影</label></div>
+<div id="tools" role="toolbar" aria-label="截图标注"></div>
+<div id="style" hidden>
+<div class="col sliders"><label for="weight">粗细</label><input id="weight" type="range" min="1" max="14" step="1"><output id="weightVal"></output>
+<label for="alpha">不透明度</label><input id="alpha" type="range" min="10" max="100" step="5"><output id="alphaVal"></output></div>
+<span class="sep"></span><div class="col colors"></div><span class="sep"></span>
+<div class="col"><label><input id="fill" type="checkbox">填充</label><label><input id="round" type="checkbox">圆角</label></div>
+</div>
+<div id="hint">悬停识别 · 单击选框 · 拖动画框 <span>滚轮切换层级　按住空格隐藏工具栏　↩ 选择对话　Esc 退出</span></div>
+<div id="tip" hidden></div><div id="toast" hidden role="status"></div>
+<!-- render -->
+<!-- edges -->
+<!-- editor -->
+</body></html>

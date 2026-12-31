@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>选择对话</title>
+<style>
+:root{color-scheme:dark;font:14px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--line:#303035;--muted:#a5a5ae;--ink:#f6f6f8;--blue:#a7c1ff}
+*{box-sizing:border-box}
+body{margin:0;padding:1px;background:transparent;color:var(--ink);-webkit-user-select:none}
+#wrap{height:calc(100vh - 2px);display:grid;grid-template-rows:66px minmax(0,1fr) 68px;background:#141416;border:1px solid #46474e;border-radius:19px;overflow:hidden}
+header,footer,.tools,.section,.row,.dest,.provider,#place{display:flex;align-items:center}
+header,footer{gap:12px;padding:0 20px}
+header{border-bottom:1px solid var(--line)}
+button,input{font:inherit;border:0;color:inherit;background:none;outline:none}
+button{cursor:pointer;padding:0}
+button:focus-visible{outline:2px solid var(--blue);outline-offset:-2px}
+button:hover{background:#ffffff0c}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
+.back{border-radius:9px;color:#d9d9dd;padding:7px;margin-left:-6px}
+#q{flex:1;min-width:0;line-height:28px;font-size:18px;font-weight:450;caret-color:var(--blue);-webkit-user-select:text}
+#q::placeholder{color:#a5a5af}
+.tools{gap:12px;color:var(--muted);font-size:12px;white-space:nowrap}
+kbd{font:inherit;color:#d4d4db;background:#29292d;border-radius:5px;font-size:12px;padding:3px 6px;margin-right:4px}
+#main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.19fr) minmax(0,1.19fr);padding:14px 0;overflow:hidden}
+.col{min-width:0;min-height:0;overflow:auto;scrollbar-width:thin;scrollbar-color:#494950 transparent;padding:0 14px}
+.col+.col{border-left:1px solid var(--line)}
+.section{justify-content:space-between;color:var(--muted);font-size:12px;letter-spacing:.025em;font-weight:570;margin:0 9px 5px;height:25px}
+.section:not(:first-child){margin-top:16px}
+.row{width:100%;gap:9px;min-width:0;border-radius:8px;min-height:37px;padding:8px 9px;color:#e4e4e9;text-align:left}
+.row[aria-selected=true]{background:#323c54;color:#fff}
+.row[aria-selected=true] .side{color:#d0dcff}
+.row .name,.clip{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.row .name{font-size:14px;font-weight:470;flex:1}
+.row .side,.count{color:#92929d;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.provider{color:#9eb7ff;min-width:17px;justify-content:center}
+.cloud{color:#8dd9c8}
+.claude{color:#ffa27b}
+#onlyClaude{display:flex;align-items:center;gap:7px;font-size:13px;padding:7px 10px;border:1px solid #484447;border-radius:8px;white-space:nowrap}
+#onlyClaude[hidden]{display:none}
+#onlyClaude[aria-pressed=true]{background:#492e24;border-color:#b77052;color:#ffcfb9}
+#onlyClaude kbd{margin:0;font-size:11px;color:#b6b5bc}
+#onlyClaude[aria-pressed=true] kbd{background:#704331;color:#ffdfd1}
+@media(max-width:1060px){.tools span:first-child{display:none}}
+@media(max-width:920px){.tools span:nth-child(2){display:none}}
+@media(max-width:680px){#onlyClaude kbd{display:none}#onlyClaude{font-size:12px;gap:3px}}
+.auto{color:#b3b4c6}
+.plus{color:var(--ink)}
+footer{border-top:1px solid var(--line);background:#19191c}
+#thumb{width:68px;height:44px;border:1px solid #4a4a52;border-radius:6px;object-fit:contain;background:#25252a}
+.dest{flex:1;gap:10px;min-width:0}
+.dest div{min-width:0}
+#name{font-size:14px;font-weight:570}
+#meta{font-size:12px;color:#acacb6;margin-top:4px}
+#place{font-size:13px;font-weight:590;gap:8px;white-space:nowrap;background:#d4e1ff;color:#142443;padding:9px 13px;border-radius:9px}
+#place:hover{background:#ebf1ff}
+#place:disabled{opacity:.4;cursor:default}
+#main.search,#main.peek{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}
+#main.peek .row,#main.search .row{min-height:42px}
+.reading{padding:14px 26px;overflow:auto;border-left:1px solid var(--line);overflow-wrap:anywhere;line-height:1.6}
+.reading h2{font-size:20px;margin:14px 0 9px;line-height:1.4;letter-spacing:-.015em}
+.reading p{color:#d8d8de;white-space:pre-wrap;margin:14px 0;font-size:14px;-webkit-user-select:text}
+.reading small,.empty{color:#ababba;font-size:13px}
+.empty{margin:22px 10px;line-height:1.7}
+.reading .cap{display:flex;gap:7px;align-items:center;font-size:13px;color:#bcbfc9}
+#main.none{display:block;text-align:center;padding:70px 15px}
+@media (max-width:960px){.tools span:first-child{display:none}.row{gap:6px;padding-inline:6px}.col{padding:0 9px}.row .name{font-size:13px}}
+@media (max-width:800px){#main:not(.peek):not(.search){display:block;overflow:auto}.col{overflow:visible}.col+.col{border:0;margin-top:12px}#main.peek,#main.search{grid-template-columns:1fr 1fr}.peek .col,.search .col{overflow:auto}.tools{display:none}.reading{padding:5px 14px}}
+@media (max-width:550px){#main.peek,#main.search{display:block;overflow:auto}#main.peek .col{display:none}.reading{border:0}.search .col{overflow:visible}.search .reading{display:none}#thumb{display:none}header,footer{padding-inline:12px}#q{font-size:15px}}
+</style>
+<div id="wrap">
+<header>
+<button class="back" id="back" aria-label="返回标注" title="返回标注 (Esc)"><svg width="18" height="18" viewBox="0 0 20 20"><path d="M12 4 6 10l6 6"/></svg></button>
+<input autofocus type="text" spellcheck="false" autocorrect="off" autocomplete="off" id="q" placeholder="搜索对话或项目" aria-label="搜索对话或项目" role="combobox" aria-expanded="true" aria-controls="main">
+<button id="onlyClaude" hidden aria-pressed="false" title="只看 Claude Code 对话，再按 Tab 返回全部"><span id="onlyLabel"></span><kbd>Tab</kbd></button>
+<div class="tools"><span><kbd>↑ ↓ ← →</kbd>移动</span><span><kbd>空格</kbd>预览</span><span><kbd>Esc</kbd>返回</span></div>
+</header>
+<div id="main" role="listbox" aria-label="可选对话"></div>
+<footer>
+<img id="thumb" alt="已标注的截图">
+<div class="dest"><div><div id="name" class="clip"></div><div id="meta" class="clip"></div></div></div>
+<button id="place">放入对话 <svg width="15" height="15" viewBox="0 0 18 18"><path d="M15 3v8H3m4-4-4 4 4 4"/></svg></button>
+</footer>
+</div>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), main=el('main'), input=el('q');
+const now=new Date(), midnight=new Date(now).setHours(0,0,0,0), week=new Date(midnight).setDate(now.getDate()-((now.getDay()+6)%7)), month=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+let fullList=[],claudeOnly=false,allowClaude=false,allowCodex=true,items=[],cols=[],selection=null,locked=false,peeking=false,ime=false,pressed=null;
+const add=(p,tag,cls,txt)=>{let n=document.createElement(tag);if(cls)n.className=cls;if(txt!=null)n.textContent=txt;p.append(n);return n};
+function post(type,id){window.webkit.messageHandlers.redbox.postMessage({type,id:id||''})}
+function icon(parent,r){
+ let kind=r.provider==='Claude Code'?'claude':r.id==='new'?'plus':r.provider==='ChatGPT'?'cloud':r.auto?'auto':'local';
+ let path={claude:'M9 2v14M2 9h14M3 5.5l12 7M5.5 3l7 12M15 5.5l-12 7M12.5 3l-7 12',plus:'M9 3v12M3 9h12',cloud:'M5 13.8h8a3.4 3.4 0 0 0 .35-6.78A4.6 4.6 0 0 0 4.5 6.1 3.9 3.9 0 0 0 5 13.8Z',auto:'M15.7 9A6.7 6.7 0 1 1 9 2.3 6.7 6.7 0 0 1 15.7 9ZM9 5v4l2.5 1.5',local:'M3.7 2.8h10.6a1.9 1.9 0 0 1 1.9 1.9v8.6a1.9 1.9 0 0 1-1.9 1.9H3.7a1.9 1.9 0 0 1-1.9-1.9V4.7a1.9 1.9 0 0 1 1.9-1.9ZM5.2 6.5 7.7 9l-2.5 2.5M9.7 11.5h3'}[kind];
+ let mark=add(parent,'span','provider '+kind);mark.innerHTML='<svg width="17" height="17" viewBox="0 0 18 18"><path d="'+path+'"/></svg>';
+}
+const normalize=s=>(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+const compact=s=>normalize(s).replace(/[\s\p{P}]+/gu,'');
+function timeText(r){
+ if(r.id==='new')return '⌘N';
+ if(r.id==='new-claude')return claudeOnly||!allowCodex?'⌘N':'⇧⌘N';
+ if(r.current)return '当前';
+ let d=new Date(r.time*1000), delta=(now-d)/60000;
+ return delta<1?'刚刚':delta<60?Math.floor(delta)+' 分钟':d>=midnight?Math.floor(delta/60)+' 小时': d>=midnight-86400000?'昨天':(d.getMonth()+1)+'/'+d.getDate();
+}
+function details(r){return [r.provider,r.project||'',r.auto?'自动化':'',r.time?new Date(r.time*1000).toLocaleString('zh-CN',{year:'numeric',month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):''].filter(Boolean).join('  ·  ')}
+const fresh={id:'new',title:'Codex',provider:'Codex',project:'',time:0,create:true};
+const freshClaude={id:'new-claude',title:'Claude Code',provider:'Claude Code',project:'',time:0,create:true};
+function creationRows(){return [...(!claudeOnly&&allowCodex?[fresh]:[]),...(allowClaude?[freshClaude]:[])]}
+function toggleClaude(){
+ if(locked||!allowClaude)return;
+ claudeOnly=!claudeOnly;peeking=false;pressed=null;
+ el('onlyClaude').setAttribute('aria-pressed',String(claudeOnly));
+ items=claudeOnly?fullList.filter(r=>r.provider==='Claude Code'):fullList;
+ input.placeholder=claudeOnly?'搜索 '+items.length+' 个 Claude Code 对话':'搜索 '+items.length+' 个对话或项目';
+ render();input.focus();
+}
+function choose(r){
+ if(locked||!r)return;locked=true;el('place').disabled=true;post('choose',r.id);
+}
+function back(){
+ if(locked)return;
+ if(peeking){peeking=false;render(selection?.r.id);return}
+ if(input.value){input.value='';render();return}
+ locked=true;post('back')
+}
+function makeCol(){const c={node:add(main,'div','col'),rows:[]};cols.push(c);return c}
+function group(c,title,rows,numbered=false){
+ if(!rows.length)return;
+ const head=add(c.node,'div','section',title);if(!numbered)add(head,'span','count',rows.length);
+ rows.forEach((r,i)=>{
+   const node=add(c.node,'button','row');node.tabIndex=-1;node.id='row-'+r.id;node.title=r.title+'\n'+details(r);node.setAttribute('role','option');
+   icon(node,r);add(node,'span','name',r.title);add(node,'span','side',numbered&&!r.create?(r.current?'当前  ':'')+'⌘'+(i+1):timeText(r));
+   const entry={r,node,c,index:c.rows.length};c.rows.push(entry);
+   node.onmousedown=e=>e.preventDefault();
+   node.onclick=()=>choose(r);
+ });
+}
+function showInfo(r){
+ const pane=el('read');if(!pane)return;
+ pane.replaceChildren();
+ let cap=add(pane,'div','cap');icon(cap,r);add(cap,'span','',r.provider+(r.project?'  ·  '+r.project:''));
+ add(pane,'h2','',r.title);
+ add(pane,'small','',r.time?details(r).split('  ·  ').slice(-1)[0]+'  ·  '+r.id.slice(-8):'将截图放入空白输入框');
+ if(peeking&&r.provider!=='ChatGPT'&&!r.create){
+   add(pane,'p','','正在读取预览…').id='snippet';
+   post('preview',r.id);
+ }else if(!r.create){
+   add(pane,'p','',r.provider==='ChatGPT'?'此对话仅显示标题和时间。':'按空格预览最近的提问。');
+ }
+}
+window.showSnippet=(id,txt)=>{if(peeking&&selection?.r.id===id&&el('snippet'))el('snippet').textContent=txt||'没有可预览的文字。'};
+function select(e,scroll=true){
+ if(!e)return;
+ if(selection)selection.node.setAttribute('aria-selected','false');
+ selection=e;e.node.setAttribute('aria-selected','true');input.setAttribute('aria-activedescendant',e.node.id);
+ if(scroll)e.node.scrollIntoView({block:'nearest',inline:'nearest'});
+ el('place').disabled=false;el('name').textContent=e.r.create?'新建 '+e.r.provider+' 对话':e.r.title;el('meta').textContent=details(e.r);
+ showInfo(e.r);
+}
+function score(r,q){
+ const name=compact(r.title), proj=compact(r.project);
+ if(name===q)return 100;
+ if(name.startsWith(q))return 85;if(name.includes(q))return 75;
+ if(proj.includes(q))return 65;if(r.phonetic.includes(q))return 55;if(r.initial.includes(q))return 45;
+ if(r.all.includes(q))return 35;return 0;
+}
+function render(keep){
+ const q=compact(input.value),words=normalize(input.value).trim().split(/\s+/).map(compact).filter(Boolean);
+ main.replaceChildren();cols=[];selection=null;main.className=peeking?'peek':q?'search':'';
+ if(q||peeking){
+   let results=items;
+   if(q)results=items.map(r=>({r,s:score(r,q)||(words.length>1&&words.every(w=>r.all.includes(w))?20:0)})).filter(x=>x.s).sort((a,b)=>b.s-a.s).map(x=>x.r);
+   else results=items.concat(creationRows());
+   if(!results.length){
+    main.className='none';add(main,'div','empty','没有匹配的对话，请换个标题、项目名或拼音试试。');
+    el('place').disabled=true;el('name').textContent='未选择对话';el('meta').textContent='Esc 清空搜索';return;
+   }
+   group(makeCol(),q?'搜索结果':'全部对话',results);add(main,'div','reading').id='read';
+ }else{
+   const left=makeCol(),mid=makeCol(),right=makeCol();
+   const suggested=items.filter(r=>r.current||!r.auto).slice(0,5),picks=new Set(suggested);
+   group(left,'建议',suggested,true);group(left,'新建',creationRows(),true);
+   const groups=[[],[],[],[]];
+   for(let r of items)if(!picks.has(r)){
+     let t=r.time*1000;groups[t>=midnight?0:t>=week?1:t>=month?2:3].push(r);
+   }
+   group(mid,'今天',groups[0]);group(mid,'本周',groups[1]);group(right,'本月',groups[2]);group(right,'更早',groups[3]);
+   if(!mid.rows.length&&!right.rows.length)add(mid.node,'div','empty','暂无更多对话');
+ }
+ const list=cols.flatMap(c=>c.rows);
+ select(list.find(e=>e.r.id===keep)||list[0],!!keep);
+ input.focus({preventScroll:true})
+}
+function move(key){
+ if(!selection)return;let {c,index}=selection, i=cols.indexOf(c),v=key==='ArrowDown'?1:-1;
+ if(key==='ArrowUp'||key==='ArrowDown'){
+    if(c.rows[index+v])select(c.rows[index+v]);
+    else{let j=i+v;while(cols[j]&&!cols[j].rows.length)j+=v;const neighbor=cols[j];if(neighbor?.rows.length)select(v===1?neighbor.rows[0]:neighbor.rows.at(-1))}
+ }else{
+    const step=key==='ArrowLeft'?-1:1;let j=i+step;while(cols[j]&&!cols[j].rows.length)j+=step;const other=cols[j];
+    if(other?.rows.length){
+      const y=selection.node.getBoundingClientRect().top;
+      select(other.rows.reduce((p,r)=>Math.abs(p.node.getBoundingClientRect().top-y)<Math.abs(r.node.getBoundingClientRect().top-y)?p:r));
+    }
+ }
+}
+function keypress(e){
+ if(e.isComposing||ime||e.keyCode===229)return;
+ if(e.key==='Tab'&&allowClaude){e.preventDefault();if(!e.repeat)toggleClaude();return}
+ if(e.metaKey&&e.key.toLowerCase()==='n'){e.preventDefault();choose(allowClaude&&(e.shiftKey||claudeOnly||!allowCodex)?freshClaude:fresh);return}
+ if(e.metaKey&&/^[1-5]$/.test(e.key)&&!input.value&&!peeking&&!e.repeat){
+   const pick=cols[0]?.rows[+e.key-1];if(pick&&!pick.r.create){e.preventDefault();choose(pick.r)}return;
+ }
+ if(e.metaKey||e.altKey||e.ctrlKey)return;
+ const k=e.key;
+ if(k==='Escape'){e.preventDefault();back()}
+ else if(k==='Enter'){e.preventDefault();if(!e.repeat)pressed=selection?.r||null}
+ else if(k===' '&&!e.shiftKey&&selection){
+   e.preventDefault();if(!e.repeat){peeking=!peeking;render(selection.r.id)}
+ }else if(['ArrowDown','ArrowUp','ArrowLeft','ArrowRight'].includes(k)&&(!input.value||!['ArrowLeft','ArrowRight'].includes(k))){e.preventDefault();move(k)}
+}
+input.addEventListener('compositionstart',()=>ime=true);
+input.addEventListener('compositionend',()=>{ime=false;peeking=false;render()});
+input.oninput=()=>{if(!ime){peeking=false;render()}};
+document.addEventListener('keydown',keypress,true);
+document.addEventListener('keyup',e=>{
+ if(e.key==='Enter'){const target=pressed;pressed=null;e.preventDefault();
+   if(target&&target===selection?.r&&!ime&&!e.isComposing)choose(target)}
+},true);
+window.addEventListener('blur',()=>{pressed=null});
+el('onlyClaude').onmousedown=e=>e.preventDefault();
+el('onlyClaude').onclick=toggleClaude;
+el('back').onclick=back;el('place').onclick=()=>choose(selection?.r);
+document.addEventListener('contextmenu',e=>e.preventDefault());
+window.startPicker=(data,thumb,config={})=>{
+ fullList=items=data;allowClaude=!!config.claude;allowCodex=config.codex!==false;
+ if(allowClaude){
+    const count=items.filter(r=>r.provider==='Claude Code').length;
+    el('onlyClaude').hidden=false;
+    icon(el('onlyClaude'),freshClaude);
+    el('onlyLabel').textContent='Claude Code  '+count;
+    el('onlyClaude').insertBefore(el('onlyClaude').lastChild,el('onlyLabel'));
+ }
+ items.forEach(r=>{r.phonetic=compact(r.py);r.initial=normalize(r.py).split(/\s+/).map(x=>x.slice(0,1)).join('');r.all=compact([r.title,r.project,r.folder,r.provider,r.py,r.initial,r.auto?'自动化':''].join(' '))});
+ items.sort((a,b)=>Number(b.current)-Number(a.current)||b.time-a.time);
+ input.placeholder='搜索 '+items.length+' 个对话或项目';el('thumb').src=thumb;render(config.current==='new-claude'?'new-claude':undefined);input.focus();
+};
+post('ready');
+</script>
+</html>
