@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>CFBundleIdentifier</key><string>local.redbox.gaze.experiment</string>
+  <key>CFBundleName</key><string>红框眼动</string>
+  <key>CFBundleDisplayName</key><string>红框眼动</string>
+  <key>CFBundleExecutable</key><string>RedboxGaze</string>
+  <key>CFBundleVersion</key><string>1</string>
+  <key>CFBundleShortVersionString</key><string>0.1.0</string>
+  <key>CFBundlePackageType</key><string>APPL</string>
+  <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+  <key>CFBundleIconFile</key><string>RedboxGaze</string>
+  <key>LSMinimumSystemVersion</key><string>14.0</string>
+  <key>LSUIElement</key><true/>
+  <key>LSMultipleInstancesProhibited</key><true/>
+  <key>NSPrincipalClass</key><string>NSApplication</string>
+  <key>NSHighResolutionCapable</key><true/>
+  <key>NSCameraUseContinuityCameraDeviceType</key><true/>
+  <key>NSCameraUsageDescription</key><string>用 Mac 内置摄像头在本机估计你注视的屏幕区域，辅助画红框。视频不会被录制或上传，点击菜单栏眼睛图标可停止。</string>
+</dict>
+</plist>
