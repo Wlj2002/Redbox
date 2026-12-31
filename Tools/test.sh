@@ -1,6 +1,6 @@
 #!/bin/bash
 # Read-only tests against local sources and, optionally, public test fixtures.
-# Nothing here starts a camera or interacts with a running Hammerspoon.
+# The camera is never used. Only REDBOX_TEST_HS=1 contacts Hammerspoon.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 cache="${REDBOX_MODULE_CACHE:-$PWD/.build/modules}"
@@ -30,4 +30,8 @@ fi
 if [[ "${REDBOX_RENDER_UI:-0}" == 1 ]]; then
   xcrun swiftc "${flags[@]}" "${session[@]}" Sources/Views.swift Tests/ViewSmoke.swift -o "$out/views"
   "$out/views" "$out"
+fi
+if [[ "${REDBOX_TEST_HS:-0}" == 1 ]]; then
+  xcrun swiftc "${flags[@]}" Sources/GazeModel.swift Sources/Bridge.swift "$PWD/Tests/BridgeProbe.swift" -o "$out/bridge"
+  "$out/bridge"
 fi
