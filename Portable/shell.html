@@ -1,0 +1,91 @@
+<header id="top">
+  <div class="brand">
+    <svg viewBox="0 0 32 32" aria-hidden="true">
+      <rect x="4.5" y="6" width="23" height="20" rx="3" fill="none" stroke="currentColor" stroke-width="3"/>
+      <path d="M1 2.5h7v7H1zm23 0h7v7h-7zM1 22.5h7v7H1zm23 0h7v7h-7z" fill="currentColor"/>
+    </svg>Redbox
+  </div>
+  <span class="edition">离线版</span>
+  <button class="action" id="return" aria-label="返回首页" title="返回首页　Esc">
+    <svg viewBox="0 0 24 24"><path d="m11 5-7 7 7 7m-7-7h16"/></svg>
+  </button>
+  <div id="details"><span id="name"></span><span id="resolution"></span></div>
+  <div class="actions">
+    <button class="action" id="help" title="键盘快捷键　?" aria-label="键盘快捷键">
+      <svg viewBox="0 0 24 24"><rect x="1.8" y="5" width="20.4" height="14" rx="3"/><path d="M6 9h.2M10 9h.2M14 9h.2M18 9h.2M6 12h.2M10 12h.2M14 12h.2M18 12h.2M8.5 15.3h7"/></svg><span>快捷键</span>
+    </button>
+    <button class="action outline" id="saveImage" title="另存为 PNG　⌘ S">
+      <svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-4"/></svg>保存<span> PNG</span>
+    </button>
+    <button class="action primary" id="copyImage" title="复制图片　回车">
+      <svg viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2"/></svg>复制<span>图片</span>
+    </button>
+  </div>
+</header>
+<input type="file" hidden id="file" accept="image/png,image/jpeg,image/webp">
+<main id="landing">
+  <div id="dropZone">
+    <svg viewBox="0 0 258 164" class="illustration" aria-hidden="true">
+      <defs>
+        <filter id="paper-shadow" x="-35%" y="-45%" width="180%" height="200%">
+          <feDropShadow dx="0" dy="8" stdDeviation="8" flood-color="#435065" flood-opacity=".12"/>
+          <feDropShadow dx="0" dy="1" stdDeviation="1" flood-color="#435065" flood-opacity=".08"/>
+        </filter>
+      </defs>
+      <g filter="url(#paper-shadow)">
+        <rect x="28" y="25" width="192" height="119" rx="12" fill="#f3f5f8" stroke="#dde2e8" transform="rotate(-9 125 86)"/>
+        <rect x="33" y="22" width="192" height="119" rx="12" fill="#fff" stroke="#dadddf"/>
+      </g>
+      <path d="M34 48h190" stroke="#e4e7eb"/>
+      <g fill="#d7dce2"><circle cx="48" cy="35" r="3"/><circle cx="58" cy="35" r="3"/><circle cx="68" cy="35" r="3"/></g>
+      <rect x="49" y="65" width="57" height="59" rx="6" fill="#eef1f6"/>
+      <circle cx="88" cy="82" r="6.5" fill="#c6ceda"/>
+      <path d="M53 114l15-21 12 14 8-8 14 15Z" fill="#b3bfce"/>
+      <g stroke-linecap="round" stroke-width="5">
+        <path d="M123 70h68" stroke="#374151"/>
+        <path d="M123 85h83m-83 9h58m-58 9h75" stroke="#d4d9e1"/>
+      </g>
+      <rect x="120" y="114" width="39" height="10" rx="4" fill="#e3e7ec"/>
+      <rect x="40" y="57" width="75" height="75" fill="none" stroke="currentColor" stroke-width="2.7"/>
+      <path d="M37 54h6v6h-6zm75 0h6v6h-6zm-75 75h6v6h-6zm75 0h6v6h-6z" fill="white" stroke-width="2" stroke="currentColor"/>
+      <path d="m109 125 9 31 6-10 9 10 6-5-9-10 12-4Z" fill="#19212c" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+    <h1>把截图拖到这里</h1>
+    <p>也可以按 <kbd id="pasteKey">⌘ V</kbd> 粘贴剪贴板里的图片</p>
+    <div class="importers">
+      <button id="openImage" class="action primary">
+        <svg viewBox="0 0 24 24"><path d="M3 11V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v1M3 10h18a1 1 0 0 1 1 1.2l-1.5 7a2 2 0 0 1-2 1.8H5.8A2.3 2.3 0 0 1 3.6 18L2 11.3A1 1 0 0 1 3 10Z"/></svg>打开图片
+      </button>
+      <button id="grab" class="action outline" hidden title="由浏览器让你选择共享内容。只截取一帧，随后停止共享。">
+        <svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13.5" rx="2.5"/><path d="M8 21h8m-4-3v3m-4-12v-1h2m4 0h2v1m0 3v1h-2m-4 0H8v-1"/></svg>截取画面
+      </button>
+    </div>
+    <button id="example">用示例图试一试</button>
+  </div>
+  <footer>
+    <span><svg viewBox="0 0 24 24"><path d="M6 10h12a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2Zm1 0V7a5 5 0 0 1 10 0v3m-5 4v3"/></svg>图片只在本机处理</span>
+    <span>PNG、JPG、WebP</span>
+  </footer>
+</main>
+<div id="dropIndicator" hidden>松开以打开图片</div>
+<dialog id="shortcuts">
+  <div class="modalHeader"><h2>快捷键</h2><button class="closeDialog" aria-label="关闭">×</button></div>
+  <dl>
+    <dt>打开图片 / 粘贴图片</dt><dd><kbd>⌘ O</kbd> <kbd>⌘ V</kbd></dd>
+    <dt>矩形 / 椭圆 / 箭头</dt><dd><kbd>R</kbd> <kbd>E</kbd> <kbd>A</kbd></dd>
+    <dt>画笔 / 文字 / 序号</dt><dd><kbd>P</kbd> <kbd>T</kbd> <kbd>B</kbd></dd>
+    <dt>纯黑遮挡 / 裁剪</dt><dd><kbd>M</kbd> <kbd>C</kbd></dd>
+    <dt>暂时关闭吸附</dt><dd>按住 <kbd>⌥</kbd></dd>
+    <dt>暂时隐藏工具</dt><dd>按住 <kbd>空格</kbd></dd>
+    <dt>撤销 / 重做</dt><dd><kbd>⌘ Z</kbd> <kbd>⇧ ⌘ Z</kbd></dd>
+    <dt>复制图片</dt><dd><kbd>回车</kbd> 或 <kbd>⌘ C</kbd></dd>
+    <dt>保存 PNG</dt><dd><kbd>⌘ S</kbd></dd>
+  </dl>
+  <p>在 Windows 上用 Ctrl 代替 ⌘，用 Alt 代替 ⌥。</p>
+</dialog>
+<dialog id="manualCopy">
+  <div class="modalHeader"><h2>手动复制图片</h2><button class="closeDialog" aria-label="关闭">×</button></div>
+  <p>浏览器未能写入剪贴板。右键点下方图片，选择「复制图片」，或直接保存。</p>
+  <img id="resultImage" alt="带标注的图片">
+  <button class="action primary" id="manualSave">保存 PNG</button>
+</dialog>

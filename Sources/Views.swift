@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 
+#if !REDBOX_STANDALONE
 final class ConsoleState: ObservableObject {
     @Published var phase: GazeSession.Phase = .off
     @Published var showDot = true
@@ -118,6 +119,8 @@ struct ConsoleView: View {
         }.frame(width:488).foregroundStyle(.white).preferredColorScheme(.dark)
     }
 }
+
+#endif
 
 final class CalibrationPanel: NSPanel {
     override var canBecomeKey:Bool { true }

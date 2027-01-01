@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "https://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+ <key>CFBundleIdentifier</key><string>io.github.wlj2002.Redbox</string>
+ <key>CFBundleName</key><string>Redbox</string>
+ <key>CFBundleDisplayName</key><string>Redbox</string>
+ <key>CFBundleExecutable</key><string>Redbox</string>
+ <key>CFBundleVersion</key><string>10</string>
+ <key>CFBundleShortVersionString</key><string>1.0.0</string>
+ <key>CFBundlePackageType</key><string>APPL</string>
+ <key>CFBundleDevelopmentRegion</key><string>zh-Hans</string>
+ <key>CFBundleIconFile</key><string>Redbox.icns</string>
+ <key>LSMinimumSystemVersion</key><string>14.0</string>
+ <key>LSUIElement</key><true/>
+ <key>LSMultipleInstancesProhibited</key><true/>
+ <key>NSHighResolutionCapable</key><true/>
+ <key>NSPrincipalClass</key><string>NSApplication</string>
+ <key>NSCameraUsageDescription</key><string>仅当你开启眼动时，Redbox 才会使用内置摄像头在本机估计视线。不录像、不上传，可从菜单栏停止。</string>
+ <key>NSScreenCaptureUsageDescription</key><string>按你的操作截取选中的窗口或显示器，用于在本机标注和复制。</string>
+ <key>NSHumanReadableCopyright</key><string>Redbox · 2026</string>
+ <key>CFBundleDocumentTypes</key>
+ <array><dict>
+   <key>CFBundleTypeName</key><string>Image</string>
+   <key>LSItemContentTypes</key><array><string>public.png</string><string>public.jpeg</string><string>public.heic</string><string>public.tiff</string></array>
+   <key>CFBundleTypeRole</key><string>Viewer</string>
+   <key>LSHandlerRank</key><string>Alternate</string>
+ </dict></array>
+</dict>
+</plist>

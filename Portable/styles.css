@@ -1,0 +1,79 @@
+:root{--red:#df2932;--ink:#19202a;--secondary:#636b78;--rim:#dce0e6;--head:66px}
+body{display:block;background:#f9fafc;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif}
+body:not(.editing) :is(#tools,#stage,#hint,#tip,#style,#measure,#writing,#details,#return,#saveImage,#copyImage),
+body.editing :is(#landing,.edition){display:none}
+#top{position:fixed;inset:0 0 auto;height:var(--head);display:flex;align-items:center;padding:0 32px;gap:12px;background:white;border-bottom:1px solid #e9ebef;z-index:5}
+.brand,.actions,.importers,footer span,.modalHeader{display:flex;align-items:center}
+.brand{gap:9px;letter-spacing:-.8px;font:750 23px/1 "Avenir Next",-apple-system,sans-serif}
+.brand svg{width:31px;height:31px;color:var(--red)}
+.edition{color:var(--secondary);padding-left:11px;border-left:1px solid var(--rim);line-height:16px}
+.actions{margin-left:auto;gap:10px}
+button:focus-visible{outline:3px solid #3185f1;outline-offset:3px}
+.action{height:37px;padding:0 15px;width:auto;font-size:14px;font-weight:550;border-radius:10px;white-space:nowrap;transition:background .13s}
+.action svg{width:18px;height:18px;margin-right:7px}
+.action.primary{background:var(--red);color:white;box-shadow:inset 0 -1px 0 #ae182b50,0 2px 3px #a20b1417}
+.action.primary:hover{background:#c8212a}
+.outline{background:white;border:1px solid var(--rim);box-shadow:0 1px 2px #1322360a}
+.outline:hover{background:#f6f7fa;border-color:#b5bdc8}
+#help{color:var(--secondary);font-size:13px;padding:0 9px}
+#help svg{width:20px;height:20px}
+#return{order:-1;padding:0 6px}
+#return svg{margin:0}
+#details{flex:1;display:flex;justify-content:center;align-items:center;gap:12px;min-width:0}
+#saveImage span{margin-left:4px}
+#name{max-width:45vw;font-weight:520;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#resolution{font-size:12px;white-space:nowrap;color:var(--secondary);font-variant-numeric:tabular-nums}
+#landing{position:absolute;inset:var(--head) 0 0;display:flex;flex-direction:column;overflow:auto;background:white}
+#dropZone{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:22px 24px 0;padding:26px 18px 42px;min-height:max-content;border-radius:18px;background:radial-gradient(ellipse 335px 240px,white 50%,#fff0),radial-gradient(circle at 1px 1px,#d7dce370 1px,transparent 1px) 50% 50%/19px 19px,#fafbfd;border:1px dashed #d3d9e2}
+.illustration{width:min(268px,49vw);color:var(--red);margin-bottom:14px}
+h1{font-size:clamp(25px,3.2vw,34px);line-height:1.3;margin:0;letter-spacing:-.8px;font-weight:680}
+p{font-size:14px;color:var(--secondary);line-height:1.6;margin:12px 0}
+kbd{font:550 13px -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;padding:2px 6px;background:white;border:1px solid var(--rim);color:#3e4651;border-radius:5px;box-shadow:0 1px 0 var(--rim);white-space:nowrap}
+.importers{gap:12px;margin:18px 0 14px}
+.importers .action{height:46px;padding:0 23px;font-size:15px;border-radius:11px}
+.importers .primary{min-width:142px}
+.importers svg{width:20px;height:20px;margin-right:9px}
+#example{width:auto;padding:0 10px;color:var(--secondary);text-decoration:underline;text-underline-offset:4px;text-decoration-color:#b5bac4}
+#example:hover{color:var(--ink)}
+footer{position:relative;display:flex;justify-content:space-between;align-items:center;padding:16px 29px 20px;color:var(--secondary);font-size:12px}
+footer svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;margin-right:6px}
+#dropIndicator{display:flex;justify-content:center;align-items:center;position:fixed;inset:14px;z-index:8;color:#bb1a28;font-size:22px;font-weight:620;background:#fff5f5f5;pointer-events:none;border:2px dashed #df29327a;border-radius:16px}
+#stage{box-shadow:0 0 0 1px #1223380f,0 9px 36px #1c283516}
+#tools{background:white;box-shadow:0 4px 24px #243d5c14,0 1px 5px #243d5c12;border:1px solid #dce1e8;z-index:4}
+#measure{max-width:calc(100vw - 14px);overflow:auto}
+#style{max-width:calc(100vw - 14px);overflow:auto;z-index:5}
+#hint{bottom:8px;background:none;color:#555e6b;box-shadow:none}
+#hint span{color:var(--secondary)}
+#toast{top:calc(var(--head) + 9px);max-width:95vw;white-space:normal}
+dialog{color:var(--ink);max-width:min(92vw,420px);width:100%;border:none;border-radius:19px;box-shadow:0 12px 55px #16233638;padding:23px}
+dialog::backdrop{background:#1623364d}
+.modalHeader{justify-content:space-between;margin:0 0 13px}
+h2{font-size:20px;margin:0}
+.closeDialog{font-size:24px;color:var(--secondary)}
+dl{display:grid;grid-template-columns:1fr auto;margin:0;gap:0;font-size:14px}
+dt,dd{margin:0;padding:10px 0;border-top:1px solid #eceef1}
+dd{text-align:right}
+dialog p{font-size:13px;margin:11px 0 0}
+#manualCopy{max-width:min(92vw,600px)}
+#resultImage{width:100%;height:auto;max-height:51vh;object-fit:contain;display:block;margin:15px 0;user-select:auto;-webkit-user-select:auto;-webkit-touch-callout:default}
+#manualSave{margin-left:auto}
+@media(max-width:760px){
+  :root{--head:58px}
+  #top{padding:0 15px;gap:9px}
+  #name,#hint span,.editing .action span{display:none}
+  .editing .action{padding:0 10px}
+  .editing #help svg{margin:0}
+  .actions{gap:6px}
+  #dropZone{margin:12px 12px 0}
+  footer{padding:15px 15px 18px}
+}
+@media(max-width:510px){
+  .editing .brand,.editing #details{display:none}
+  .importers .action{min-width:0;padding:0 14px}
+  .importers{gap:9px}
+  .illustration{width:205px}
+  #dropZone{padding-inline:5px}
+  #style{padding:9px;gap:8px}
+}
+@media(max-height:605px){.illustration{width:160px;margin-bottom:5px}#dropZone{padding:15px;min-height:max-content}.importers{margin:8px 0}#hint{display:none}}
+@media(prefers-reduced-motion:reduce){.action{transition:none}}

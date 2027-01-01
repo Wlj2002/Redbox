@@ -1,69 +1,43 @@
-# 红框眼动 · macOS 实验版
+# Redbox · 红框截图
 
-在 MacBook 的内建屏幕上，用视线预选想标注的区域。**按 G 才会画红框。** 鼠标、撤销和选对话的流程照常可用。
+在截图上圈出你想问的地方，按回车选对话。也可以直接复制图片或保存成 PNG。
 
-当前分支为 `experiment/eye-tracking`。原工具没有独立的 Git 仓库，所以在这里把本机已安装的 12 个红框源文件保存为 `main` 的基线。实验分支保留了相同的 `plugin/`，新功能在独立的菜单栏应用里。退出应用即可回到原来的操作方式，不需要卸载或切换分支。
+**[下载 Mac 安装包（DMG）](https://github.com/Wlj2002/Redbox/releases/download/v1.0.0/Redbox-1.0.0-macOS-universal.dmg)**　·　[下载免安装离线版（HTML）](https://github.com/Wlj2002/Redbox/releases/download/v1.0.0/Redbox-Offline.html)　·　[全部下载与版本说明](https://github.com/Wlj2002/Redbox/releases/tag/v1.0.0)
 
-## 第一次用
+**macOS 14 或更高版本**，支持 Apple 芯片和 Intel。独立运行，无需安装 Hammerspoon、Karabiner 或命令行工具。
 
-1. 打开「红框眼动.app」。摄像头默认关闭。坐在屏幕正前方，面部光线尽量均匀，避免镜片反光。尽量保持头部和屏幕角度不变。
-2. 点「开启摄像头并校准」，首次使用由你在系统弹窗里决定是否授权。依次看 9 个青色圆点和 4 个蓝色验证点，约 20 秒，无需点击。圆环走完会自动换点。按 Esc 或点右上角的停止按钮可中止并关闭摄像头。
-3. 通过验证后，菜单栏的眼睛图标会显示本次验证的中位偏差，单位为屏幕逻辑点（pt）。需要大幅改变坐姿时，从这里点「重新校准」。
-4. 在内建屏幕上激活要截图的窗口，按住左右两个 Option，再按空格。看向截图里要圈出的区域，等青色虚线框出现。用 Tab 或 Shift + Tab 切换候选，然后按 G 确认。
-5. 可以直接拖动红框或边角，按 ⌘Z 撤销，按回车进入原来的对话选择器。眼动不会操作鼠标、替你选对话或自动发送。光点和虚线位于编辑界面上，导出图片只含已确认的标注。
+## 画出第一个红框
 
-**结束使用**　点菜单栏眼睛 →「停止眼动并关闭摄像头」或「退出红框眼动」。追踪开启后关闭面板只会收起面板。关闭「在标注窗口外也显示注视光点」只隐藏桌面光点，后台追踪仍在运行。退出或停止后校准参数会被丢弃。
+1. 双击 DMG，把 **Redbox** 拖到「应用程序」，从那里打开。点「用示例试一试」即可体验，无需授权。
+2. 点「选择窗口」，或打开、粘贴一张图片。拖动画框，也可以悬停后点选自动识别的区域，滚轮切换范围。拖动边角调整大小，按住 Option 暂停吸附。
+3. 按 **⌘C** 复制、**⌘S** 保存，或按 **回车** 搜索 Codex、ChatGPT 和 Claude Code 对话。选中后核对目标，再按 **⌘V** 粘贴。Redbox 不会替你发送消息。
 
-### 预期效果和限制
+<img src="https://raw.githubusercontent.com/Wlj2002/Redbox/v1.0.0/docs/Redbox.png" width="440" alt="Redbox 启动窗口，含示例、选择窗口、打开图片、粘贴图片和三个可选开关">
 
-- 适合预选一行文字、一张卡片或大块区域。相邻小图标可能难以区分。没看到合适的候选时，继续用鼠标拖框即可。
-- 标注工具的自动识别开启时，会从文字和界面边缘中挑选附近候选。识别关闭或没有候选时，仍能用 G 放入一个可编辑的区域框。移动鼠标会临时让鼠标优先。
-- 多人、眨眼、面部光照不足或头部明显偏移时暂停输出。若坐姿变化较大，重新校准。验证偏差过大时停止追踪，避免用错误位置画框。
-- 只支持 Apple 芯片 Mac 的内置摄像头与内建屏幕，构建目标为 macOS 14 以上。暂未适配外接屏幕、iPhone 连续互通相机和外置摄像头。选择截图窗口时请把它放在内建屏幕。
-- 没有权限时，用面板上的「打开设置」检查「隐私与安全性 › 摄像头」。校准中切换应用会结束本次校准。
-- 如果只有光点，请看控制面板的「红框连接」。本机的 Hammerspoon、其命令行接口和原红框插件需处于运行状态才能预选。Hammerspoon 重载后可点「重新校准」重建连接。其他 Mac 上启动这个独立应用只能使用不依赖插件的部分。
-- 应用使用本机临时签名，未做开发者公证。构建工具先在本地临时目录完成严格签名检查，再压缩。Documents 的文件提供程序可能向 .app 添加 FinderInfo，干扰严格复检。可在本地非同步目录解压 ZIP 检查原始包。
+## 首次打开
 
-## 数据流与退出机制
+此版本使用临时签名，尚未通过 Apple 公证。如果 macOS 提示无法验证开发者，请核对下载来源和[文件校验值](https://github.com/Wlj2002/Redbox/releases/download/v1.0.0/SHA256SUMS.txt)，确认可信且完整后参阅 [Apple 首次打开说明](https://support.apple.com/zh-cn/102445)。如提示恶意软件或文件已损坏，请停止安装。
 
-- 启动应用不会申请权限。用户主动开启后，AVFoundation 只读取视频帧，Vision 在本机定位双眼。没有录音、视频文件、网络传输、远端推理或登录项。截图后续如何放入对话继续由原红框工具和用户选择决定。
-- 校准时先等待视线稳定，再对每个点多帧取中位数。比较瞳孔、双眼几何、纹理和混合四种正则化回归，用逐点留出误差选择拟合。另用 4 个未参与拟合的位置实测偏差。中位偏差超过屏幕对角线的 14% 或单点最大偏差超过 25% 时拒绝启用。超过 6.5% 时提示优先选择大区域。这些是实验阈值。
-- 追踪使用三帧中值和自适应平滑。连续稳定约 180 毫秒才建议候选，过期数据不可确认。红框面板通过本机临时消息端口联动。校准通过后，应用用既有 Hammerspoon 命令行接口加载内存中的 Lua 扩展。空闲时仅轮询状态，编辑时传入屏幕位置、误差和稳定标记。插件接收不到相机帧或眼部纹理。不会改写现有 Hammerspoon 或 Karabiner 配置。
-- 退出、锁屏、睡眠、显示布局改变、视频中断等情况会停止会话。连续 4 秒无新帧、22 秒无有效跟踪信号或单个校准点超过 25 秒都会停止。临时标注层在连接消失后自动清除。
+只想标注图片？下载 **Redbox-Offline.html**，用浏览器打开，拖入图片即可画框、裁剪和导出 PNG。离线版不含系统快捷键、对话选择、OCR 和眼动辅助。
 
-## 方案对比
+## 可选功能与隐私
 
-| 调研对象 | 对这版的影响 |
-| --- | --- |
-| [Vergance](https://github.com/Tatendaz/Vergance#honest-accuracy-bar) | 项目把普通摄像头定位在区域级交互。这里将视线与编辑器已经识别的界面对象结合，并让用户确认。 |
-| [EyeSpyKit](https://github.com/advatar/EyeSpyKit#calibration) | 参考了 Vision、九点校准和每点多帧统计的做法。这版另加眼部纹理、独立验证和自动停止。 |
-| [MacGaze](https://github.com/AACTools/MacGaze#architecture) | 提供用 MediaPipe 和 Core ML 做推理的备选路径。若原生方案在更多真人测试中经常失准，值得作为下一组对照。 |
-| [Google MediaPipe Iris](https://research.google/blog/mediapipe-iris-real-time-iris-tracking-depth-estimation/) | 检出虹膜仍需建立到屏幕注视位置的映射，因此每次开启都要校准。 |
+- 关闭主窗口后，点菜单栏的虚线框图标即可重新打开。直接截取当前窗口或整屏需要屏幕录制权限。
+- **双 Option + 空格** 默认关闭。开启后需要辅助功能权限。如果与输入法冲突，直接用菜单栏即可。
+- **对话选择** 读取本机兼容桌面客户端当前账号的会话目录。客户端版本、登录状态和权限会影响结果。图片会复制到系统剪贴板，可手动粘贴到任何应用。自动粘贴默认关闭，开启后需要辅助功能权限，并会先检查目标对话和输入框。
+- **眼动辅助** 是实验功能，默认关闭。需要内建屏幕和内置摄像头。主动开启并校准后，看向目标，按 Tab 切换候选，按 G 确认。收起面板不会关闭摄像头，请从菜单栏停止眼动或退出 Redbox。
+- 标注、文字识别和眼动计算在本机完成。Redbox 不上传画面，也不保存摄像头视频。粘贴后，图片由目标应用处理。
 
-眼动程序使用 Swift 和系统框架独立实现。没有复制上面项目的代码、安装它们的服务或打包第三方模型。
+## 从源码构建
 
-## 构建和验证
-
-在仓库根目录运行下面的命令。需要 Xcode 或命令行开发工具，编辑器回归测试另需 Node.js。应用本身运行时无需 Node.js。
+在 Mac 上安装 Xcode 命令行工具和 Python 3。测试还需要 Node.js。在仓库根目录运行以下命令。
 
 ```sh
-git branch --show-current
-Tools/test.sh
-Tools/build.sh
-open .build/红框眼动.app
+Tools/build-standalone.sh
+Tools/disk-image.sh
+REDBOX_UI_TESTS=1 Tools/test-standalone.sh
 ```
 
-默认测试不打开相机、不接触真实对话。包括对 30 个算法条件的检查、2,000 次合成预测、模拟相机的授权与生命周期、真实编辑器脚本的按键与撤销测试。构建输出在 `.build/红框眼动.app` 和 `.build/Redbox-Gaze.zip`。
+生成的通用 ZIP、DMG、离线 HTML 和校验文件在 `.build/standalone/`。默认使用临时签名。分发构建可设置 `REDBOX_SIGNING_IDENTITY` 和 `REDBOX_NOTARY_PROFILE`，分别指定 Developer ID Application 身份和已配置的公证钥匙串配置名称。
 
-可选测试读取本地文件，不自动联网。目录参数请用绝对路径。
-
-```sh
-REDBOX_NASA_SAMPLE=/path/to/astronaut.png \
-REDBOX_EYE_DATA=/path/to/dataset \
-REDBOX_RENDER_UI=1 Tools/test.sh
-```
-
-- **人脸检测**　用 [scikit-image 的 NASA 样本](https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut) 检查 Vision 的 BGRA、全范围和视频范围双平面图像输入。单人提取双眼成功，空白及双人场景被过滤。
-- **独立眼部图片**　用 A. A. Zhuravleva 的 [Eye Gaze RGB Dataset](https://huggingface.co/datasets/lackOfImagination/eye-gaze-rgb-dataset) 进行一次离线诊断。数据目录包含 `coords.csv` 和 `images/`。样本编号见 `Tests/CropDiagnostic.swift`。根据坐标最大值推定画面为 1440 × 900。9 张图片拟合后，另外 52 张中，42 张命中正确象限。预估点误差中位数为假设屏幕对角线的 10.7%，固定预测中心的对照为 25.9%。这组裁切眼部图使用固定的眼睛范围，跳过人脸检测、正常的连续视频校准和独立四点门槛。数据量很小，照片及拟合结果没有放入应用。**不能用这组数据推断你在这台 Mac 上的精度。**
-- **联动**　用模拟坐标和独立的演示窗口验证了 Hammerspoon 与 WebKit 的联动，包括 Tab、G、撤销、隐藏状态、文字输入和退出清理。`Tests/BridgeProbe.swift` 使用隔离的模拟模块，不会读取用户窗口。Hammerspoon 和命令行接口可用时，运行 `REDBOX_TEST_HS=1 Tools/test.sh` 可选测本机消息端口、隐藏状态、对话选择器和其他屏幕。
-- **真人验收**　仍需使用者本人在 Mac 上允许访问摄像头并跟随校准点。可以先看四个角的大目标，检查移动和停留，再在标注界面确认一个框并撤销。用菜单停止后检查摄像头状态灯，其他应用也可能正在使用相机。
+独立应用代码在 `Standalone/`，复用 `plugin/` 中的编辑器与 `Sources/` 中的眼动模块。只需生成浏览器版时，运行 `python3 Tools/portable.py Redbox-Offline.html`。旧的插件实验版说明保存在 [GazePrototype.md](docs/GazePrototype.md)。

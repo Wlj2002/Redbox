@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';base-uri 'none'">
+<title>Redbox · 使用指南</title>
+<style>
+*{box-sizing:border-box}html{font:16px/1.7 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;color:#262831;background:#f7f7f8}
+body{margin:30px auto 72px;max-width:810px;padding:0 24px}header{display:flex;align-items:center;gap:10px;margin:20px 0}strong{color:#171920}header strong{font-size:21px;letter-spacing:-.6px}
+b{display:grid;place-items:center;width:30px;height:30px;background:linear-gradient(155deg,#ff614c,#d71437);border-radius:8px}
+b:before{content:'';width:16px;height:12px;border-radius:3px;border:2px solid white}span{margin-left:auto;font-size:13px;color:#636576}
+main{background:white;padding:clamp(22px,6vw,55px);border:1px solid #eaeaec;border-radius:24px}
+h1{font-size:30px;line-height:1.35;margin:0 0 16px;letter-spacing:-1px}h2{margin:31px 0 10px;font-size:19px;border-top:1px solid #ebebef;padding-top:23px}p,li{color:#555561;margin:8px 0}ol{padding-left:24px}li::marker{font-weight:700;color:#d52038}a{color:#bc1830}kbd{font:600 14px -apple-system,sans-serif;border:1px solid #dbdce1;padding:2px 6px;border-radius:5px;background:#fafafa;white-space:nowrap}aside{background:#fff3ef;border-radius:12px;padding:15px 20px;margin:20px 0;color:#65443f;font-size:14px}footer{text-align:center;margin-top:20px;color:#727785;font-size:13px}
+</style></head>
+<body><header><b></b><strong>Redbox</strong><span>macOS 14+　·　Apple 芯片与 Intel</span></header><main>
+<h1>从第一张红框截图开始</h1>
+<ol><li>把 <strong>Redbox.app</strong> 拖进「应用程序」，再从那里打开。主窗口收起后，点菜单栏的虚线框图标找回它。</li>
+<li>点<strong>选择窗口</strong>，在系统选择器中指定要标注的窗口。也可以打开一张图片、粘贴截图或点「用示例试一试」。</li>
+<li>拖动画框，或悬停后点一下识别到的区域。滚轮切换识别范围，拖动边角调整大小。按住 Option 可暂时关闭吸附。</li>
+<li>按 <kbd>⌘ C</kbd> 复制，<kbd>⌘ S</kbd> 保存，或 <kbd>↩</kbd> 选择对话。用 <kbd>⌘ Z</kbd> 撤销，<kbd>Esc</kbd> 返回。双击贴图可关闭。</li></ol>
+<aside><strong>首次打开</strong>　此测试包使用本机临时签名，尚未通过 Apple 公证。如果系统提示无法验证开发者，请先核对来源和校验值。确认可信且文件完整后，可按<a href="https://support.apple.com/zh-cn/102445">苹果官方说明</a>在「系统设置 → 隐私与安全性」中对 Redbox 选择「仍要打开」。如果提示恶意软件、已损坏或公司策略不允许，请停止安装。亦可下载同一版本附带的 Redbox-Offline.html，用浏览器离线标注图片。</aside>
+<h2>截图和快捷键</h2>
+<p>打开图片、粘贴图片或试用示例无需访问你的屏幕。系统窗口选择器只处理你指定的窗口。若要直接截取当前窗口或主动截取整屏，请点「管理权限」并允许屏幕录制，按 macOS 提示重新打开应用。</p>
+<p>需要全局快捷键时，在 Redbox 中开启「双 Option + 空格」，并允许辅助功能。按住左右 Option 再按空格。应用不修改输入法或其他快捷键。如果已有同名快捷键映射，保持该开关关闭，使用菜单栏即可。</p>
+<h2>放入对话</h2>
+<p>回车后，Redbox 会在本机读取兼容桌面客户端当前账号的对话目录。可搜索 Codex、ChatGPT 和 Claude Code，按空格预览可用的最近提问。选中对话后图片会复制到系统剪贴板。请核对打开的对话，再按 <kbd>⌘ V</kbd>。</p>
+<p>「粘贴到所选对话」默认关闭。开启后需要辅助功能权限，且只有目标应用、当前账号、对话及输入框都可确认时才尝试粘贴。Redbox 不会按发送键。客户端版本、账号或权限不匹配时可直接复制图片到任何聊天工具。</p>
+<h2>可选眼动辅助</h2>
+<p>仅在 Mac 内建屏幕和内置摄像头上使用。开启后跟随 9 个校准点和 4 个验证点，尽量保持头部稳定。进入标注，注视目标，等青色虚线框出现，按 <kbd>Tab</kbd> 换选，<kbd>G</kbd> 确认。区域精度受光线和坐姿影响，细节可用鼠标微调。</p>
+<p>摄像头默认关闭。校准中可按 Esc 停止。追踪期间收起设置面板不会停止摄像头，请点菜单栏眼睛 →「停止眼动并关闭摄像头」或退出 Redbox。</p>
+<h2>数据与退出</h2>
+<p>图片、文字识别和眼动均在本机处理，不需要 Redbox 账号，不上传画面或保存视频。复制的图片会留在系统剪贴板，使用分享或粘贴功能后由目标应用处理。退出即可停止；卸载可从「应用程序」移除 Redbox，并在系统设置中撤回授权。</p>
+</main><footer>Redbox　·　使用指南</footer></body></html>
